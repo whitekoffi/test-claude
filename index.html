@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Claude Code - AI-ассистент для разработки</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav a {
+            margin-left: 30px;
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #667eea;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 100px 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .hero p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 15px 40px;
+            background: white;
+            color: #667eea;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 18px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+
+        .features {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            margin-bottom: 60px;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .feature-card {
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .skills-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 80px 0;
+            color: white;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: transform 0.3s, background 0.3s;
+        }
+
+        .skill-item:hover {
+            transform: scale(1.05);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .skill-item h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .skill-item p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .tools-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .tools-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .tool-tag {
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 25px;
+            font-weight: 500;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        footer {
+            background: #2d3748;
+            color: white;
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        footer p {
+            opacity: 0.8;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .features-grid,
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Claude Code</div>
+                <nav>
+                    <a href="#features">Возможности</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#tools">Инструменты</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Claude Code</h1>
+            <p>AI-ассистент для профессиональной разработки</p>
+            <a href="#features" class="cta-button">Узнать больше</a>
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Основные возможности</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>Редактирование кода</h3>
+                    <p>Точное редактирование файлов с помощью инструмента Edit. Замена строк, рефакторинг и модификация кода с сохранением форматирования.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h3>Поиск и навигация</h3>
+                    <p>Быстрый поиск по файлам с помощью Glob и Grep. Найдите нужный код за секунды в любом проекте.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Выполнение команд</h3>
+                    <p>Запуск bash-команд, работа с git, npm, docker и другими инструментами прямо из диалога.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3>Специализированные агенты</h3>
+                    <p>Делегирование сложных задач специализированным агентам: Explore, Plan, Bash и другим.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Управление задачами</h3>
+                    <p>Автоматическое создание списков задач (Todo) для отслеживания прогресса при работе над сложными проектами.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🌐</div>
+                    <h3>Веб-интеграция</h3>
+                    <p>Поиск информации в интернете с помощью WebSearch и получение содержимого веб-страниц через WebFetch.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🔄</div>
+                    <h3>Git-интеграция</h3>
+                    <p>Создание коммитов с Co-Authored-By, работа с ветками, pull requests через GitHub CLI.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">📚</div>
+                    <h3>Работа с документами</h3>
+                    <p>Чтение PDF, изображений, Jupyter notebooks. Поддержка различных форматов файлов.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">💬</div>
+                    <h3>Интерактивность</h3>
+                    <p>Задавайте вопросы пользователю для уточнения требований с помощью AskUserQuestion.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-section">
+        <div class="container">
+            <h2 class="section-title">Доступные Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">
+                    <h4>/commit</h4>
+                    <p>Автоматическое создание git-коммитов с анализом изменений и генерацией осмысленных сообщений</p>
+                </div>
+
+                <div class="skill-item">
+                    <h4>/review-pr</h4>
+                    <p>Детальный обзор pull requests с анализом кода и предложениями по улучшению</p>
+                </div>
+
+                <div class="skill-item">
+                    <h4>/pdf</h4>
+                    <p>Работа с PDF-документами: чтение, анализ и извлечение информации</p>
+                </div>
+
+                <div class="skill-item">
+                    <h4>/keybindings-help</h4>
+                    <p>Настройка горячих клавиш и кастомизация привязок клавиатуры в ~/.claude/keybindings.json</p>
+                </div>
+
+                <div class="skill-item">
+                    <h4>Пользовательские Skills</h4>
+                    <p>Возможность создания собственных навыков для автоматизации повторяющихся задач</p>
+                </div>
+
+                <div class="skill-item">
+                    <h4>MCP серверы</h4>
+                    <p>Интеграция с Model Context Protocol для расширения возможностей</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="tools" class="tools-section">
+        <div class="container">
+            <h2 class="section-title">Встроенные инструменты</h2>
+            <div class="tools-list">
+                <span class="tool-tag">Read</span>
+                <span class="tool-tag">Write</span>
+                <span class="tool-tag">Edit</span>
+                <span class="tool-tag">Glob</span>
+                <span class="tool-tag">Grep</span>
+                <span class="tool-tag">Bash</span>
+                <span class="tool-tag">Task</span>
+                <span class="tool-tag">WebSearch</span>
+                <span class="tool-tag">WebFetch</span>
+                <span class="tool-tag">TodoWrite</span>
+                <span class="tool-tag">AskUserQuestion</span>
+                <span class="tool-tag">EnterPlanMode</span>
+                <span class="tool-tag">NotebookEdit</span>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Claude Code by Anthropic. Powered by Claude Sonnet 4.5</p>
+        </div>
+    </footer>
+</body>
+</html>
